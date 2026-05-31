@@ -1,0 +1,15 @@
+Cách chạy Base:
+1. CD tới thư mục
+2. docker build --no-cache -t arima-hpc-base .
+3. docker run --rm -v "${PWD}:/app" arima-hpc-base
+
+Cách chạy OpenMP:
+1. CD tới thư mục
+2. docker build --no-cache -t arima-hpc .
+3. docker run --rm -v "${PWD}:/app" arima-hpc
+
+Cách chạy MPI:
+1. CD tới thư mục
+2. docker build --no-cache -t my_arima_mpi:latest .
+3. docker stack deploy -c docker-compose.yml arima_cluster
+4. Xem log: docker service logs -f arima_cluster_mpi_master

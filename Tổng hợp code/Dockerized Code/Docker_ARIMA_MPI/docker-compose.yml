@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mpi_worker:
+    image: my_arima_mpi:v2
+    networks:
+      - mpi_network
+    volumes:
+      - .:/app   # Đồng bộ trực tiếp thư mục Windows hiện tại vào /app
+    deploy:
+      replicas: 3
+      endpoint_mode: dnsrr
+      restart_policy:
+        condition: none   # Chặn Swarm tự động chạy lại (sửa lỗi vòng lặp)
+
+  mpi_master:
+    image: my_arima_mpi:v2
+    networks:
+      - mpi_network
+    volumes:
+      - .:/app   # Đồng bộ trực tiếp thư mục Windows hiện tại vào /app
+    command: >
+      bash -c "
+        echo '>>> 1. Dang cho Workers khoi dong...';
+        sleep 5;
+        echo '>>> 2. Dang tim IP cua Workers...';
+        getent ahosts mpi_worker | awk '{ print $$1 }' | sort -u > /app/hostfile;
+        echo '>>> 3. Bat dau chay MPI...';
+        mpirun --allow-run-as-root -np 3 -hostfile /app/hostfile --map-by ppr:1:node --mca btl_tcp_if_exclude lo,docker0 --mca oob_tcp_if_exclude lo,docker0 /bin/arima_mpi
+      "
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+      restart_policy:
+        condition: none   # Chặn Swarm tự động chạy lại (sửa lỗi vòng lặp)
+
+networks:
+  mpi_network:
+    external: true

@@ -1,0 +1,4 @@
+﻿  evaluate.cpp
+C:\Users\ADMIN\Downloads\HPC openMP\Evaluate\evaluate.cpp(41,23): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\ADMIN\Downloads\HPC openMP\Evaluate\evaluate.cpp(142,23): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  evaluate.vcxproj -> C:\Users\ADMIN\Downloads\HPC openMP\Evaluate\x64\Debug\evaluate.exe
